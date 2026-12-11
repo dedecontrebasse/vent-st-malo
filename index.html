@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07345a">
+  <meta name="description" content="Télécharger Vent Saint-Malo, l'application Android consacrée au vent à Saint-Malo.">
+  <title>Vent Saint-Malo — Le vent, la mer, Saint-Malo</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <style>
+    :root{color-scheme:dark;--navy:#062b4d;--blue:#0a4772;--cyan:#76d6e8;--sand:#f3d69a;--white:#f6fbff}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#041e38,#0b5275);color:var(--white);min-height:100vh}
+    .wrap{width:min(920px,92%);margin:auto;padding:34px 0 24px}
+    header{display:flex;align-items:center;gap:14px;margin-bottom:42px}
+    header img{width:64px;height:64px;border-radius:17px;box-shadow:0 8px 25px #00182b88}
+    .brand{font-weight:850;letter-spacing:.08em;font-size:1.05rem}
+    .tag{color:#c4e6f4;font-size:.88rem;margin-top:3px}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+    h1{font-size:clamp(2.5rem,7vw,5rem);line-height:.98;letter-spacing:-.055em;margin:0 0 18px}
+    h1 span{color:var(--cyan)} p{color:#d3eaf5;line-height:1.65;font-size:1.08rem}
+    .panel{background:#ffffff10;border:1px solid #ffffff25;border-radius:28px;padding:26px;backdrop-filter:blur(8px)}
+    .download{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:15px;padding:15px 22px;background:var(--sand);color:#16334a;text-decoration:none;font-weight:800;border-radius:14px;box-shadow:0 8px 24px #00182b55}
+    .download:hover{transform:translateY(-1px);filter:brightness(1.05)}
+    .small{font-size:.85rem;color:#c3dfec}.qrbox{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+    #qrcode{background:white;padding:10px;border-radius:12px;min-width:180px;min-height:180px;display:grid;place-items:center}
+    #qrcode img,#qrcode canvas{max-width:180px;height:auto!important}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+    .feature{background:#ffffff0d;border:1px solid #ffffff1b;border-radius:18px;padding:18px;color:#e5f4fa}
+    footer{margin-top:42px;border-top:1px solid #ffffff25;padding-top:18px;color:#b9d5e2;font-size:.82rem}
+    @media(max-width:680px){.hero{grid-template-columns:1fr}.features{grid-template-columns:1fr}header{margin-bottom:28px}.panel{padding:22px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <img src="assets/icon.png" alt="Icône Vent Saint-Malo">
+      <div><div class="brand">VENT SAINT-MALO</div><div class="tag">Le vent, la mer, Saint-Malo.</div></div>
+    </header>
+    <section class="hero">
+      <div>
+        <p class="small">APPLICATION ANDROID</p>
+        <h1>Le vent<br><span>à Saint-Malo.</span></h1>
+        <p>Retrouve les informations et conditions de vent à Saint-Malo dans une application dédiée, directement sur ton téléphone.</p>
+        <a class="download" href="downloads/Vent-Saint-Malo-1.0.apk" download>
+          <span aria-hidden="true">↓</span> Télécharger l'APK
+        </a>
+        <p class="small">Version 1.0 · Android · Installation manuelle</p>
+      </div>
+      <aside class="panel qrbox">
+        <strong>Installer depuis ton téléphone</strong>
+        <div id="qrcode"><span style="color:#123">QR code en chargement…</span></div>
+        <span class="small">Scanne ce code pour ouvrir cette page et télécharger l'application.</span>
+      </aside>
+    </section>
+    <section class="features">
+      <div class="feature">🌬️<br><strong>Le vent</strong><br><span class="small">Les conditions à Saint-Malo.</span></div>
+      <div class="feature">🌊<br><strong>La côte</strong><br><span class="small">Un accès rapide depuis ton mobile.</span></div>
+      <div class="feature">📱<br><strong>Android</strong><br><span class="small">Téléchargement direct de l'APK.</span></div>
+    </section>
+    <footer>Vent Saint-Malo · Application indépendante. Pour installer l'APK, Android peut demander d'autoriser temporairement l'installation depuis le navigateur.</footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const target = document.getElementById("qrcode");
+    if (window.QRCode) {
+      target.innerHTML = "";
+      new QRCode(target, {text: window.location.href, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M});
+    } else {
+      target.textContent = "Ouvre cette page sur ton téléphone pour télécharger l'APK.";
+      target.style.color = "#123";
+    }
+  </script>
+</body>
+</html>
